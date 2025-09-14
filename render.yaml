@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: erecruitment
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.5"
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: erecruitment-db
+          property: connectionString
+
+databases:
+  - name: erecruitment-db
+    databaseName: erecruitment
+    user: erecruitment_user
